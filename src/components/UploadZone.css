@@ -1,0 +1,55 @@
+.upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(17, 24, 39, 0.4);
+}
+
+.upload-zone:hover, .upload-zone.dragging {
+  border-color: var(--accent-primary);
+  background: rgba(99, 102, 241, 0.05);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+}
+
+.upload-icon {
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+}
+
+.upload-zone:hover .upload-icon, .upload-zone.dragging .upload-icon {
+  transform: translateY(-8px);
+}
+
+.upload-zone h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.upload-zone p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.browse-btn {
+  background: var(--accent-primary);
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
+}
+
+.browse-btn:hover {
+  background: var(--accent-secondary);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}

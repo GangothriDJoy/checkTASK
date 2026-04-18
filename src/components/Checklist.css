@@ -1,0 +1,173 @@
+.checklist-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.node-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.node-content {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  width: 100%;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.module-node > .node-content {
+  background: rgba(30, 41, 59, 0.7);
+  border-left: 4px solid var(--accent-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.topic-node > .node-content {
+  background: rgba(30, 41, 59, 0.4);
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--accent-secondary);
+  font-weight: 500;
+}
+
+.subtopic-node > .node-content {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  padding: 0.5rem 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.node-completed {
+  opacity: 0.5;
+}
+.node-completed .node-title {
+  text-decoration: line-through;
+}
+
+.expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.expand-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.expand-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.expand-btn.expanded svg {
+  transform: rotate(90deg);
+}
+
+.spacer-btn {
+  width: 24px;
+  height: 24px;
+}
+
+/* Custom Checkbox */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: relative;
+  height: 24px;
+  width: 24px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1.5px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+  border-color: var(--accent-primary);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.checkmark svg {
+  width: 16px;
+  height: 16px;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.3s ease-in-out;
+}
+
+.checkbox-container input:checked ~ .checkmark svg {
+  stroke-dashoffset: 0;
+}
+
+/* Tree Children layout */
+.children-container {
+  display: flex;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding-left: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.children-container.animate-fade-in {
+  animation: listFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes listFadeIn {
+  from { opacity: 0; margin-top: -10px; }
+  to { opacity: 1; margin-top: 0.5rem; }
+}
+
+.children-line {
+  position: absolute;
+  left: 1.1rem;
+  top: 0;
+  bottom: 1rem;
+  width: 1px;
+  background-color: var(--border-color);
+}
+
+.children-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+}
